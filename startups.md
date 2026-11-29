@@ -149,6 +149,11 @@ Rewritten by the weekly check.
 | Fresh Fund | wisor.ai | https://wisor.ai |
 | Fresh Fund | withvayu.com | https://withvayu.com |
 | Fresh Fund | yukidata.com | https://yukidata.com |
+| Kinetica | ENHTECH | https://kineticavc.com/ |
+| Kinetica | Foundation Labs | https://kineticavc.com/ |
+| Kinetica | LINE5 | https://kineticavc.com/ |
+| Kinetica | Limitless CNC | https://kineticavc.com/ |
+| Kinetica | Stealth | https://kineticavc.com/ |
 | Aurelius Capital | Majestic Labs | https://aureliuscap.co/portfolio/majestic-labs |
 | Aurelius Capital | Outpost Space | https://aureliuscap.co/portfolio/outpost-space |
 | Aurelius Capital | Shifters Robotics | https://aureliuscap.co/portfolio/shifters-robotics |
@@ -229,6 +234,79 @@ Rewritten by the weekly check.
 | ASTRA | taramandal.co.in | https://taramandal.co.in |
 | ASTRA | uncrewed.aero | https://uncrewed.aero |
 | ASTRA | wespacetech.com | https://wespacetech.com |
+| HiCenter | ageera.org | https://ageera.org |
+| HiCenter | aka-food.com | https://aka-food.com |
+| HiCenter | atvisor.ai | https://atvisor.ai |
+| HiCenter | azimut.ai | https://azimut.ai |
+| HiCenter | biofishency.com | https://biofishency.com |
+| HiCenter | biostream.health | https://biostream.health |
+| HiCenter | bluegreenwatertech.com | https://bluegreenwatertech.com |
+| HiCenter | brainvivo.com | https://brainvivo.com |
+| HiCenter | breezeai.com | https://breezeai.com |
+| HiCenter | brocali.co | https://brocali.co |
+| HiCenter | calodar.ai | https://calodar.ai |
+| HiCenter | canotera.com | https://canotera.com |
+| HiCenter | captain-eye.com | https://captain-eye.com |
+| HiCenter | carbonblue.cc | https://carbonblue.cc |
+| HiCenter | claroai.com | https://claroai.com |
+| HiCenter | company.pickapier.com | https://company.pickapier.com |
+| HiCenter | cydome.io | https://cydome.io |
+| HiCenter | dispersebio.com | https://dispersebio.com |
+| HiCenter | droxi.ai | https://droxi.ai |
+| HiCenter | electric-algae.com | https://electric-algae.com |
+| HiCenter | engini.io | https://engini.io |
+| HiCenter | enqode.framer.website | https://enqode.framer.website |
+| HiCenter | evpower.ai | https://evpower.ai |
+| HiCenter | exosomm.com | https://exosomm.com |
+| HiCenter | firewave.earth | https://firewave.earth |
+| HiCenter | firstairborne.com | https://firstairborne.com |
+| HiCenter | fvmat.com | https://fvmat.com |
+| HiCenter | gomake.net | https://gomake.net |
+| HiCenter | gorilla.link | https://gorilla.link |
+| HiCenter | gosmartfarming.com | https://gosmartfarming.com |
+| HiCenter | gotrack.io | https://gotrack.io |
+| HiCenter | graymatters-health.com | https://graymatters-health.com |
+| HiCenter | haat.delivery | https://haat.delivery |
+| HiCenter | inno-sphere.com | https://inno-sphere.com |
+| HiCenter | insighting.io | https://insighting.io |
+| HiCenter | kai.ai | https://kai.ai |
+| HiCenter | kikfin.com | https://kikfin.com |
+| HiCenter | levelfoils.com | https://levelfoils.com |
+| HiCenter | libba.ai | https://libba.ai |
+| HiCenter | manta-ray.io | https://manta-ray.io |
+| HiCenter | marine-edge.com | https://marine-edge.com |
+| HiCenter | mealafood.com | https://mealafood.com |
+| HiCenter | myoceantwin.com | https://myoceantwin.com |
+| HiCenter | myoctopus.ai | https://myoctopus.ai |
+| HiCenter | nanotherma.com | https://nanotherma.com |
+| HiCenter | navigicom.com | https://navigicom.com |
+| HiCenter | nayamwings.com | https://nayamwings.com |
+| HiCenter | newlight.blue | https://newlight.blue |
+| HiCenter | nextenna.com | https://nextenna.com |
+| HiCenter | novodia.co | https://novodia.co |
+| HiCenter | nurami-medical.com | https://nurami-medical.com |
+| HiCenter | nyx-tech.com | https://nyx-tech.com |
+| HiCenter | paragate-medical.com | https://paragate-medical.com |
+| HiCenter | profility.com | https://profility.com |
+| HiCenter | raddcontent.com | https://raddcontent.com |
+| HiCenter | rapidasensing.com | https://rapidasensing.com |
+| HiCenter | ravin.ai | https://ravin.ai |
+| HiCenter | rebornmd.com | https://rebornmd.com |
+| HiCenter | renewableenergy.place | https://renewableenergy.place |
+| HiCenter | rewind.earth | https://rewind.earth |
+| HiCenter | robotai.info | https://robotai.info |
+| HiCenter | seacorp.com | https://seacorp.com |
+| HiCenter | sealartec.com | https://sealartec.com |
+| HiCenter | sequel.care | https://sequel.care |
+| HiCenter | structure-pal.com | https://structure-pal.com |
+| HiCenter | thermagix.com | https://thermagix.com |
+| HiCenter | thetisai.com | https://thetisai.com |
+| HiCenter | validit.ai | https://validit.ai |
+| HiCenter | vh2o.io | https://vh2o.io |
+| HiCenter | vigormt.com | https://vigormt.com |
+| HiCenter | watchit.ai | https://watchit.ai |
+| HiCenter | yabi.cloud | https://yabi.cloud |
+| HiCenter | yeap-proteins.com | https://yeap-proteins.com |
 | ACE Capital Partners | aerospace-spirit.com | https://aerospace-spirit.com |
 | ACE Capital Partners | hyimpulse.de | https://hyimpulse.de |
 | ACE Capital Partners | key1capital.com | https://key1capital.com |
