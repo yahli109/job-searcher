@@ -57,9 +57,11 @@ def main():
 
     for vc in vcs:
         try:
-            found = portfolio(vc, get(vc["url"]))
-            if not found:
-                raise ValueError("0 startups found, page changed?")
+            html = get(vc["url"])
+            found = portfolio(vc, html)
+            if not found:  # title + size tell a bot wall from a redesign
+                title = re.search(r"<title[^>]*>([^<]*)", html)
+                raise ValueError(f"0 startups found ({len(html)} bytes, title {title and title.group(1).strip()!r})")
         except Exception as e:
             print(f"!! {vc['name']}: {e}", file=sys.stderr)
             failed.append(vc["name"])
