@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+import time
 import urllib.parse
 from html import unescape
 
@@ -59,6 +60,10 @@ def main():
         try:
             html = get(vc["url"])
             found = portfolio(vc, html)
+            if not found:  # ponytail: one retry; Kinetica + HiCenter once served CI an empty page, fine a minute later
+                time.sleep(30)
+                html = get(vc["url"])
+                found = portfolio(vc, html)
             if not found:  # title + size tell a bot wall from a redesign
                 title = re.search(r"<title[^>]*>([^<]*)", html)
                 raise ValueError(f"0 startups found ({len(html)} bytes, title {title and title.group(1).strip()!r})")
