@@ -13,6 +13,7 @@ calls = []
 jobs.get = lambda url: calls.append(url) or '[{"name": "C++ Developer", "url_comeet_hosted_page": "https://c/1"}]'
 assert comeet_jobs('var comeetvar={"comeet_token":"' + "A" * 20 + '","comeet_uid":"88.002"}') == [("C++ Developer", "https://c/1")]
 assert calls[0].endswith("company/88.002/positions?token=" + "A" * 20), calls
+assert comeet_jobs('"company-uid": "44.000", "token":   "' + "4" * 30 + '"') == [("C++ Developer", "https://c/1")]  # Percepto spacing
 
 jobs.get = lambda url: '[{"title": "Systems Architect"}, {"title": "Systems Architect"}]'
 assert jobs.fetch_jobs({"url": "https://x/Hiring", "json_url": "https://api/x"}) == [("Systems Architect", "https://x/Hiring#Systems%20Architect")]

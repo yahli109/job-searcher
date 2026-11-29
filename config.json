@@ -19,6 +19,15 @@
     {"name": "Insignito", "url": "https://insignito.com/careers", "title_regex": "<h2 class=\"font_2 wixui-rich-text__text\"><span class=\"wixui-rich-text__text\">([^<]+)<"},
     {"name": "Zeroport", "url": "https://www.comeet.com/jobs/zeroport/7A.00E"},
     {"name": "Pyrrhus Aero", "url": "https://pyrrhusaero.com/careers-1", "title_regex": "data-ux=\"ButtonSecondary\"[^>]*>([^<]+)<"},
-    {"name": "Commcrete", "url": "https://commcrete.com/careers", "title_regex": "<div class=\"blog-title\">([^<]+)<"}
+    {"name": "Commcrete", "url": "https://commcrete.com/careers", "title_regex": "<div class=\"blog-title\">([^<]+)<"},
+    {"name": "Heven AeroTech", "url": "https://boards.greenhouse.io/hevenaerotech"},
+    {"name": "Percepto", "url": "https://percepto.com/careers/"},
+    {"name": "Skana Robotics", "url": "https://www.comeet.com/jobs/skanarobotics/5B.007"},
+    {"name": "Traysar", "url": "https://jobs.ashbyhq.com/traysar"},
+    {"name": "Robotican", "url": "https://robotican.net/careers/", "title_regex": "<h3 class=\"rb-jobx__title\">([^<]+)<"},
+    {"name": "Cyberbee", "url": "https://www.cyberbee.ai/careers", "title_regex": "<h5 class=\"font_5 wixui-rich-text__text\">([^<]+)<"},
+    {"name": "Starbird", "url": "https://www.star-bird.com/career", "title_regex": "<p class=\"framer-text framer-styles-preset-owv810\"[^>]*>([^<]+)<"},
+    {"name": "ESP710", "url": "https://bebee.com/il/companies/esp710/jobs", "title_regex": "<h2 class=\"font-semibold text-base leading-snug[^\"]*\">([^<]+)<"},
+    {"name": "Moveo Defense", "url": "https://moveo-defense.com/", "title_regex": "data-role=\"([^\"]+)\""}
   ]
 }

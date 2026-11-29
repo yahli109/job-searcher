@@ -52,8 +52,8 @@ def comeet_jobs(html):
         if m:
             uid, token = m.groups()
         else:
-            u = re.search(r'uid":"([0-9A-F]{2}\.[0-9A-F]{3})"', html)  # "comeet_uid" / "uid"
-            t = re.search(r'token":"([0-9A-F]{20,})"', html)
+            u = re.search(r'uid":\s*"([0-9A-F]{2}\.[0-9A-F]{3})"', html)  # "comeet_uid" / "uid" / "company-uid"
+            t = re.search(r'token":\s*"([0-9A-F]{20,})"', html)
             if not (u and t):
                 return None
             uid, token = u.group(1), t.group(1)
