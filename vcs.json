@@ -1,0 +1,13 @@
+[
+  {"name": "Fusion", "url": "https://www.fusion-vc.com/portfolio"},
+  {"name": "qFund", "url": "https://www.qfund.io/"},
+  {"name": "Fresh Fund", "url": "https://www.fresh.fund/portfolio"},
+  {"name": "Kinetica", "url": "https://kineticavc.com/", "name_regex": "alt=\"([^\"]+)\"\\s*></noscript>"},
+  {"name": "Aurelius Capital", "url": "https://aureliuscap.co/portfolio", "path": "/portfolio/"},
+  {"name": "2i Ventures", "url": "https://www.2ivc.com/portfolio"},
+  {"name": "Elron Ventures", "url": "https://elronventures.com/portfolio/"},
+  {"name": "Protego Ventures", "url": "https://www.protego.vc/portfolio"},
+  {"name": "ASTRA", "url": "https://starburst.aero/astra/portfolio-page/"},
+  {"name": "HiCenter", "url": "https://hicenter.co.il/portfolio-en/"},
+  {"name": "ACE Capital Partners", "url": "https://ace-capitalpartners.com/"}
+]

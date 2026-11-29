@@ -26,4 +26,16 @@ assert ats("https://job-boards.greenhouse.io/anthropic/jobs/123") == ("greenhous
 assert ats("https://jobs.lever.co/palantir") == ("lever", "palantir")
 assert ats("https://jobs.ashbyhq.com/notion") == ("ashby", "notion")
 assert ats("https://www.wix.com/jobs") == ("html", None)
+
+from startups import portfolio
+page = ('<a href="https://www.lychee.so/">x</a><a href="https://lychee.so/about">y</a><a href="https://www.linkedin.com/c">in</a>'
+        '<a href="https://en.globes.co.il/a">news</a><a href="https://blog.fund.vc/p">blog</a><a href="/team">team</a>'
+        '<a href=" https://audiseai.com  ">z</a>')
+assert portfolio({"url": "https://www.fund.vc/portfolio"}, page) == [
+    ("audiseai.com", "audiseai.com", "https://audiseai.com"), ("lychee.so", "lychee.so", "https://lychee.so")]
+own = '<a href="/portfolio/outpost-space">View</a><a href="/portfolio">all</a><a href="https://x.ai">x</a>'
+assert portfolio({"url": "https://aureliuscap.co/portfolio", "path": "/portfolio/"}, own) == [
+    ("aureliuscap.co/portfolio/outpost-space", "Outpost Space", "https://aureliuscap.co/portfolio/outpost-space")]
+logos = '<noscript><img alt="LINE5"></noscript><img class="custom-logo" alt="KINETICA">'
+assert [n for _, n, _ in portfolio({"url": "https://k.com/", "name_regex": 'alt="([^"]+)"\\s*></noscript>'}, logos)] == ["LINE5"]
 print("ok")
