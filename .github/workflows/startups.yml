@@ -2,7 +2,7 @@ name: startup-check
 
 on:
   schedule:
-    - cron: "0 6 * * 0"  # Sundays 06:00 UTC (starts hours late in practice)
+    - cron: "47 3 * * 0"  # Sundays 03:47 UTC; off the hour (starts late in practice)
   workflow_dispatch:
 
 permissions:
