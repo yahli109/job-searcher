@@ -2,7 +2,7 @@ name: job-check
 
 on:
   schedule:
-    - cron: "0 6 * * *"  # 06:00 UTC daily (08:00/09:00 Israel)
+    - cron: "17 3 * * *"  # 03:17 UTC daily; off the hour, GitHub delays :00 runs most
   workflow_dispatch:
 
 permissions:
