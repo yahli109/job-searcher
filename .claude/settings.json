@@ -1,0 +1,24 @@
+{
+  "enabledPlugins": {
+    "playwright@claude-plugins-official": false
+  },
+  "skillOverrides": {
+    "anthropic-skills:event-banner": "user-invocable-only",
+    "anthropic-skills:monthly-lectures-gantt": "user-invocable-only",
+    "anthropic-skills:weekly-admin-check": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:artifact-emulator": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "ship-ios": "user-invocable-only",
+    "dataviz": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "keybindings-help": "user-invocable-only"
+  }
+}

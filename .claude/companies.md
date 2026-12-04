@@ -1,0 +1,17 @@
+# Companies checked, not loaded at session start
+
+Read before adding or rejecting a company (rule in `.claude/rules/back-end.md`).
+
+## Not trackable with stdlib urllib
+- [2026-11-05] Exodigo (Vercel Security Checkpoint, 429), Aeronautics (Cloudflare captcha, 403), Shifters (Lovable SPA, careers "coming soon", no list in the bundle; rechecked 2026-11-18).
+- [2026-11-18] Axon Vision (Wix "Career and Job Board", jobs in Wix CMS behind the site's code).
+- [2026-11-29] Jobs JS-loaded or none listed: Lowental Hybrid, Starling, Tenna, Spacebackend, Psistar, D-Fend, BOND RF (JS template), Regulus, AeroNous, Attis, Tehiru. Skynest's secretjobs.ai page lists other companies.
+- [2026-11-29] No careers page found: ESH Tech, Signal Edge, R2 Wireless, Remondo, Rilian, Sentaya, Daya Defense, BlackRover.
+- [2026-11-29] VC fund Stratos: no portfolio on its site.
+
+## Worked examples
+- Sentrycs read 100 "jobs" as links until Comeet was detected, 19 real ones after. Ottopia needs a `title_regex` (`<h4 fs-cmsfilter-field="name"...`). Percepto's Comeet keys have spaces (`"company-uid": "44.000"`).
+- Line5 is Base44: app id is the 24-hex id in the page, `base44.app/api/apps/<id>/entities/<Entity>`, entity name from the JS bundle.
+- High Lander (Wix) returns 429 after several hits in a few minutes.
+- Startups funds: `path` for Aurelius (per-startup pages), `name_regex` for Kinetica (logo-only).
+- [2026-11-29] Added from the VC list: XTEND, Asio, Orbit, Insignito, Zeroport (its Comeet board), Pyrrhus Aero, Commcrete.
