@@ -129,7 +129,11 @@ def main():
 
     for c in cfg["companies"]:
         try:
-            jobs = fetch_jobs(c)
+            try:
+                jobs = fetch_jobs(c)
+            except Exception:  # one slow or flaky load (Insignito timed out 2026-12-04) should not turn the run red
+                time.sleep(5)
+                jobs = fetch_jobs(c)
         except Exception as e:
             print(f"!! {c['name']}: {e}", file=sys.stderr)
             failed.append(c["name"])
