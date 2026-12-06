@@ -28,6 +28,34 @@ assert ats("https://jobs.lever.co/palantir") == ("lever", "palantir")
 assert ats("https://jobs.ashbyhq.com/notion") == ("ashby", "notion")
 assert ats("https://www.wix.com/jobs") == ("html", None)
 
+# failure streak: counted per day, reset on success, red at RED_AFTER_DAYS
+f = {}
+assert jobs.update_failures(f, ["A"], ["B"], "d1") == [] and f["A"]["days"] == 1
+assert jobs.update_failures(f, ["A"], [], "d1") == [] and f["A"]["days"] == 1  # backup run, same day
+jobs.update_failures(f, ["A"], [], "d2")
+assert jobs.update_failures(f, ["A"], [], "d3") == ["A"]
+assert jobs.update_failures(f, [], ["A"], "d4") == [] and f == {}
+# retry: once on timeout, never on 4xx
+import urllib.error
+jobs.time.sleep = lambda s: None
+tries = []
+def flaky(c):
+    tries.append(1)
+    if len(tries) == 1:
+        raise TimeoutError("timed out")
+    return [("Job", "u")]
+jobs.fetch_jobs = flaky
+assert jobs.fetch_with_retry({}) == [("Job", "u")] and len(tries) == 2
+tries.clear()
+def limited(c):
+    tries.append(1)
+    raise urllib.error.HTTPError("u", 429, "Too Many Requests", None, None)
+jobs.fetch_jobs = limited
+try:
+    jobs.fetch_with_retry({}); assert False
+except urllib.error.HTTPError:
+    assert len(tries) == 1
+
 from startups import portfolio
 page = ('<a href="https://www.lychee.so/">x</a><a href="https://lychee.so/about">y</a><a href="https://www.linkedin.com/c">in</a>'
         '<a href="https://en.globes.co.il/a">news</a><a href="https://blog.fund.vc/p">blog</a><a href="/team">team</a>'

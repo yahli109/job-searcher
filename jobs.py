@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from html import unescape
@@ -12,6 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SEEN = ROOT / "seen.json"
+STATE = ROOT / "state.json"  # {"failures": {company: {"days": n, "last": date}}, "quiet_sent": date}
+RED_AFTER_DAYS = 3  # a company failing this many days in a row turns the run red (GitHub emails you)
 
 
 def get(url):
@@ -100,6 +103,37 @@ def fetch_jobs(c):
     return [(t, urllib.parse.urljoin(url, h)) for t, h in p.links if t]
 
 
+def fetch_with_retry(c):
+    """One retry after a timeout / 5xx / network error; never after 4xx (Wix answers 429 when hit again)."""
+    try:
+        return fetch_jobs(c)
+    except urllib.error.HTTPError as e:
+        if e.code < 500:
+            raise
+    except Exception:  # timeouts, resets (Insignito timed out 2026-12-04)
+        pass
+    time.sleep(5)
+    return fetch_jobs(c)
+
+
+def update_failures(failures, failed, ok, today):
+    """Count consecutive failing days per company; return companies at RED_AFTER_DAYS or more."""
+    for name in ok:
+        failures.pop(name, None)
+    for name in failed:
+        f = failures.setdefault(name, {"days": 0, "last": None})
+        if f["last"] != today:  # two runs on one day (backup cron) count as one day
+            f["days"], f["last"] = f["days"] + 1, today
+    return [n for n in failed if failures[n]["days"] >= RED_AFTER_DAYS]
+
+
+def failure_note(failed, failures):
+    if not failed:
+        return []
+    names = ", ".join(f"{n} (day {failures[n]['days']})" for n in failed)
+    return [f"⚠️ Could not check: {names}. The run turns red after {RED_AFTER_DAYS} days in a row."]
+
+
 def matches(title, keywords):
     """No keywords = every role matches."""
     t = title.lower()
@@ -125,19 +159,19 @@ def main():
     keywords = [k.lower() for k in cfg["keywords"]]
     first_run = not SEEN.exists()
     seen = set() if first_run else set(json.loads(SEEN.read_text("utf-8")))
-    new, failed = [], []
+    state = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
+    failures = state.setdefault("failures", {})
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    new, failed, ok = [], [], []
 
     for c in cfg["companies"]:
         try:
-            try:
-                jobs = fetch_jobs(c)
-            except Exception:  # one slow or flaky load (Insignito timed out 2026-12-04) should not turn the run red
-                time.sleep(5)
-                jobs = fetch_jobs(c)
+            jobs = fetch_with_retry(c)
         except Exception as e:
             print(f"!! {c['name']}: {e}", file=sys.stderr)
             failed.append(c["name"])
             continue
+        ok.append(c["name"])
         print(f"{c['name']}: {len(jobs)} jobs")
         for title, url in jobs:
             if url not in seen and matches(title, keywords):
@@ -145,16 +179,20 @@ def main():
                 seen.add(url)
 
     print(f"{len(new)} new matching jobs")
+    red = update_failures(failures, failed, ok, today)
     if first_run:
         print("first run: recorded current jobs as the baseline, no alerts sent")
     elif new:
-        notify(new)  # raises on failure, so seen.json is only saved after a successful alert
-    else:  # so a quiet day reads as "ran, nothing new", not "did it run?"
-        ok = len(cfg["companies"]) - len(failed)
-        notify([f"Checked {ok} companies, no new jobs today."])
+        notify(new + failure_note(failed, failures))  # raises on failure, so seen.json is only saved after a successful alert
+    elif state.get("quiet_sent") != today:  # once a day: the backup run stays silent if the first one already reported
+        notify([f"Checked {len(ok)} companies, no new jobs today."] + failure_note(failed, failures))
+        state["quiet_sent"] = today
     SEEN.write_text(json.dumps(sorted(seen), indent=1, ensure_ascii=False), "utf-8")
+    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False, sort_keys=True), "utf-8")
     if failed:
-        sys.exit(f"failed companies: {', '.join(failed)}")  # red run = GitHub emails you
+        print(f"failed companies: {', '.join(failed)}", file=sys.stderr)
+    if red:  # red run = GitHub emails you; a one-day blip only shows in the Telegram message
+        sys.exit(f"failing {RED_AFTER_DAYS}+ days in a row: {', '.join(red)}")
 
 
 if __name__ == "__main__":
