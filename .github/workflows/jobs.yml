@@ -3,7 +3,10 @@ name: job-check
 on:
   schedule:
     - cron: "17 3 * * *"  # 03:17 UTC daily; off the hour, GitHub delays :00 runs most
+    - cron: "23 15 * * *"  # backup: GitHub sometimes skips a scheduled run (Dec 1-2 2026); seen.json/state.json dedupe
   workflow_dispatch:
+
+concurrency: job-check  # the two crons can start late and overlap: run one at a time
 
 permissions:
   contents: write  # to commit seen.json back
@@ -21,5 +24,5 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add seen.json
+          git add seen.json state.json
           git diff --cached --quiet || (git commit -m "Update seen jobs" && git pull --rebase && git push)
