@@ -1,4 +1,9 @@
 {
- "failures": {},
+ "failures": {
+  "Roboteam": {
+   "days": 1,
+   "last": "2026-12-06"
+  }
+ },
  "quiet_sent": "2026-12-06"
 }
