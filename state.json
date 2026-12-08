@@ -1,8 +1,16 @@
 {
  "failures": {
+  "Orbit": {
+   "days": 1,
+   "last": "2026-12-08"
+  },
   "Roboteam": {
-   "days": 2,
-   "last": "2026-12-07"
+   "days": 3,
+   "last": "2026-12-08"
+  },
+  "Sightec": {
+   "days": 1,
+   "last": "2026-12-08"
   }
  },
  "quiet_sent": "2026-12-06"
