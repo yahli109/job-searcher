@@ -1,15 +1,7 @@
 {
  "failures": {
-  "Orbit": {
-   "days": 1,
-   "last": "2026-12-08"
-  },
   "Roboteam": {
    "days": 3,
-   "last": "2026-12-08"
-  },
-  "Sightec": {
-   "days": 1,
    "last": "2026-12-08"
   }
  },
