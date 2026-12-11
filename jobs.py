@@ -150,7 +150,17 @@ def notify(lines):
         return
     for text in lines:
         data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
-        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30)
+        for attempt in range(3):  # a dropped connection to Telegram once turned the run red
+            try:
+                urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code < 500 or attempt == 2:
+                    raise  # bad token/chat id: retrying won't help
+            except (urllib.error.URLError, OSError):
+                if attempt == 2:
+                    raise
+            time.sleep(5 * (attempt + 1))
         time.sleep(1.1)  # Telegram allows ~1 message/sec per chat
 
 
