@@ -1,13 +1,9 @@
 {
  "failures": {
-  "Orbit": {
-   "days": 1,
-   "last": "2026-12-11"
-  },
   "Roboteam": {
    "days": 3,
    "last": "2026-12-08"
   }
  },
- "quiet_sent": "2026-12-10"
+ "quiet_sent": "2026-12-12"
 }
