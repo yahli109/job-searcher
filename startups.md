@@ -149,10 +149,15 @@ Rewritten by the weekly check.
 | Fresh Fund | wisor.ai | https://wisor.ai |
 | Fresh Fund | withvayu.com | https://withvayu.com |
 | Fresh Fund | yukidata.com | https://yukidata.com |
-| Kinetica | ENHTECH | https://kineticavc.com/ |
+| Kinetica | Covenant | https://kineticavc.com/ |
+| Kinetica | ESHTECH | https://kineticavc.com/ |
 | Kinetica | Foundation Labs | https://kineticavc.com/ |
 | Kinetica | LINE5 | https://kineticavc.com/ |
 | Kinetica | Limitless CNC | https://kineticavc.com/ |
+| Kinetica | LiteVision EO | https://kineticavc.com/ |
+| Kinetica | Particle | https://kineticavc.com/ |
+| Kinetica | Silk | https://kineticavc.com/ |
+| Kinetica | SpringAI | https://kineticavc.com/ |
 | Kinetica | Stealth | https://kineticavc.com/ |
 | Aurelius Capital | Majestic Labs | https://aureliuscap.co/portfolio/majestic-labs |
 | Aurelius Capital | Outpost Space | https://aureliuscap.co/portfolio/outpost-space |
@@ -237,6 +242,7 @@ Rewritten by the weekly check.
 | HiCenter | ageera.org | https://ageera.org |
 | HiCenter | aka-food.com | https://aka-food.com |
 | HiCenter | atvisor.ai | https://atvisor.ai |
+| HiCenter | audiseai.com | https://audiseai.com |
 | HiCenter | azimut.ai | https://azimut.ai |
 | HiCenter | biofishency.com | https://biofishency.com |
 | HiCenter | biostream.health | https://biostream.health |
@@ -250,6 +256,7 @@ Rewritten by the weekly check.
 | HiCenter | carbonblue.cc | https://carbonblue.cc |
 | HiCenter | claroai.com | https://claroai.com |
 | HiCenter | company.pickapier.com | https://company.pickapier.com |
+| HiCenter | conbo.io | https://conbo.io |
 | HiCenter | cydome.io | https://cydome.io |
 | HiCenter | dispersebio.com | https://dispersebio.com |
 | HiCenter | droxi.ai | https://droxi.ai |
@@ -284,6 +291,7 @@ Rewritten by the weekly check.
 | HiCenter | newlight.blue | https://newlight.blue |
 | HiCenter | nextenna.com | https://nextenna.com |
 | HiCenter | novodia.co | https://novodia.co |
+| HiCenter | nugeneco.com | https://nugeneco.com |
 | HiCenter | nurami-medical.com | https://nurami-medical.com |
 | HiCenter | nyx-tech.com | https://nyx-tech.com |
 | HiCenter | paragate-medical.com | https://paragate-medical.com |
@@ -298,6 +306,7 @@ Rewritten by the weekly check.
 | HiCenter | seacorp.com | https://seacorp.com |
 | HiCenter | sealartec.com | https://sealartec.com |
 | HiCenter | sequel.care | https://sequel.care |
+| HiCenter | spinframe.com | https://spinframe.com |
 | HiCenter | structure-pal.com | https://structure-pal.com |
 | HiCenter | thermagix.com | https://thermagix.com |
 | HiCenter | thetisai.com | https://thetisai.com |
