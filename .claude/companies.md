@@ -7,6 +7,7 @@ Read before adding or rejecting a company (rule in `.claude/rules/back-end.md`).
 - [2026-11-18] Axon Vision (Wix "Career and Job Board", jobs in Wix CMS behind the site's code).
 - [2026-11-29] Jobs JS-loaded or none listed: Lowental Hybrid, Starling, Tenna, Spacebackend, Psistar, D-Fend, BOND RF (JS template), Regulus, AeroNous, Attis, Tehiru. Skynest's secretjobs.ai page lists other companies.
 - [2026-11-29] No careers page found: ESH Tech, Signal Edge, R2 Wireless, Remondo, Rilian, Sentaya, Daya Defense, BlackRover.
+- [2026-12-13] Defense Excel rows 108-123, no careers page: Corbotex, Flyz, Navigicom, Macushla, Quantum Gyro, Oversight (SPA, no route); Formic (formicshield.com no DNS); no site: Dainamix, ESCA, RDF, Althimis, Mia Robotics.
 - [2026-11-29] VC fund Stratos: no portfolio on its site.
 
 ## Worked examples
@@ -15,3 +16,4 @@ Read before adding or rejecting a company (rule in `.claude/rules/back-end.md`).
 - High Lander (Wix) returns 429 after several hits in a few minutes.
 - Startups funds: `path` for Aurelius (per-startup pages), `name_regex` for Kinetica (logo-only).
 - [2026-11-29] Added from the VC list: XTEND, Asio, Orbit, Insignito, Zeroport (its Comeet board), Pyrrhus Aero, Commcrete.
+- [2026-12-13] Added from the defense Excel: PixelSight (Comeet), Robel, Axon Pulse (Elementor/JetEngine `title_regex`); jobs baselined in `seen.json`.
