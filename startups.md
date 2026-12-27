@@ -101,9 +101,9 @@ Rewritten by the weekly check.
 | qFund | signal-edge.com | https://signal-edge.com |
 | qFund | skapion.com | https://skapion.com |
 | Fresh Fund | acsense.com | https://acsense.com |
+| Fresh Fund | arattaminerals.com | https://arattaminerals.com |
 | Fresh Fund | blackrover.com | https://blackrover.com |
 | Fresh Fund | brinker.ai | https://brinker.ai |
-| Fresh Fund | carbonblue.cc | https://carbonblue.cc |
 | Fresh Fund | cellergy-bio.com | https://cellergy-bio.com |
 | Fresh Fund | chamelio.ai | https://chamelio.ai |
 | Fresh Fund | chempilot.ai | https://chempilot.ai |
@@ -126,6 +126,7 @@ Rewritten by the weekly check.
 | Fresh Fund | longevitix.co | https://longevitix.co |
 | Fresh Fund | mdihealth.com | https://mdihealth.com |
 | Fresh Fund | modulight.bio | https://modulight.bio |
+| Fresh Fund | musicalbeings.com | https://musicalbeings.com |
 | Fresh Fund | nas.io | https://nas.io |
 | Fresh Fund | nelysis.com | https://nelysis.com |
 | Fresh Fund | ourritual.com | https://ourritual.com |
