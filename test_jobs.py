@@ -18,6 +18,16 @@ assert comeet_jobs('"company-uid": "44.000", "token":   "' + "4" * 30 + '"') == 
 jobs.get = lambda url: '[{"title": "Systems Architect"}, {"title": "Systems Architect"}]'
 assert jobs.fetch_jobs({"url": "https://x/Hiring", "json_url": "https://api/x"}) == [("Systems Architect", "https://x/Hiring#Systems%20Architect")]
 
+# a Comeet company whose list is not found fails instead of reading every link (Percepto 2026-12-31)
+jobs.get = lambda url: '<a href="/about">About</a>'
+for c in ({"url": "https://x/careers", "comeet": True}, {"url": "https://www.comeet.com/jobs/x/1A.001"}):
+    try:
+        jobs.fetch_jobs(c)
+    except ValueError:
+        continue
+    assert False, c
+assert jobs.fetch_jobs({"url": "https://x/careers"}) == [("About", "https://x/about")]  # other pages still read links
+
 assert matches("Senior Backend Engineer", ["engineer"])
 assert not matches("Sales Lead", ["engineer"])
 assert matches("Sales Lead", [])

@@ -94,6 +94,8 @@ def fetch_jobs(c):
     jobs = comeet_jobs(html)
     if jobs is not None:
         return jobs
+    if c.get("comeet") or "comeet.com/jobs/" in url:  # never fall back to every link (Percepto sent 46 site links, 2026-12-31)
+        raise ValueError("Comeet job list not found on the page")
     if "title_regex" in c:  # page whose jobs aren't links: regex group 1 = job title
         titles = {unescape(" ".join(t.split())) for t in re.findall(c["title_regex"], html)}
         return [(t, f"{url}#{urllib.parse.quote(t)}") for t in sorted(titles)]
