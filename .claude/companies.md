@@ -17,3 +17,4 @@ Read before adding or rejecting a company (rule in `.claude/rules/back-end.md`).
 - Startups funds: `path` for Aurelius (per-startup pages), `name_regex` for Kinetica (logo-only).
 - [2026-11-29] Added from the VC list: XTEND, Asio, Orbit, Insignito, Zeroport (its Comeet board), Pyrrhus Aero, Commcrete.
 - [2026-12-13] Added from the defense Excel: PixelSight (Comeet), Robel, Axon Pulse (Elementor/JetEngine `title_regex`); jobs baselined in `seen.json`.
+- [2027-01-01] Percepto removed at Yahli's request. Since 2026-12-31 its page no longer matched the Comeet detection, so every link on it (141) was read as a job and 46 site links were alerted.

@@ -19,7 +19,6 @@
     {"name": "Pyrrhus Aero", "url": "https://pyrrhusaero.com/careers-1", "title_regex": "data-ux=\"ButtonSecondary\"[^>]*>([^<]+)<"},
     {"name": "Commcrete", "url": "https://commcrete.com/careers", "title_regex": "<div class=\"blog-title\">([^<]+)<"},
     {"name": "Heven AeroTech", "url": "https://boards.greenhouse.io/hevenaerotech"},
-    {"name": "Percepto", "url": "https://percepto.com/careers/"},
     {"name": "Skana Robotics", "url": "https://www.comeet.com/jobs/skanarobotics/5B.007"},
     {"name": "Traysar", "url": "https://jobs.ashbyhq.com/traysar"},
     {"name": "Robotican", "url": "https://robotican.net/careers/", "title_regex": "<h3 class=\"rb-jobx__title\">([^<]+)<"},
