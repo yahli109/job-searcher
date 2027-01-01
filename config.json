@@ -28,6 +28,13 @@
     {"name": "Moveo Defense", "url": "https://moveo-defense.com/", "title_regex": "data-role=\"([^\"]+)\""},
     {"name": "PixelSight", "url": "https://www.comeet.com/jobs/pixelsight/7B.00E"},
     {"name": "Robel", "url": "https://www.robel-innovations.com/careers/", "title_regex": "<h3 class=\"elementor-icon-box-title\">\\s*<span\\s*>\\s*([^<]+?)\\s*</span>"},
-    {"name": "Axon Pulse", "url": "https://axon-pulse.com/career/", "title_regex": "<div class=\"jet-listing-dynamic-field__content\">([^<]+)<"}
+    {"name": "Axon Pulse", "url": "https://axon-pulse.com/career/", "title_regex": "<div class=\"jet-listing-dynamic-field__content\">([^<]+)<"},
+    {"name": "D-Fend", "url": "https://jobs.lever.co/d-fendsolutions"},
+    {"name": "Regulus", "url": "https://www.comeet.com/jobs/regulus/9A.00D"},
+    {"name": "Shifters", "url": "https://apply.workable.com/shifters-ai/"},
+    {"name": "Attis Aviation", "url": "https://www.attis-aviation.com/join", "title_regex": "<div class=\"job-title\">([^<]+)<"},
+    {"name": "SkyForce", "url": "https://www.skyforceai.com/careers.html", "title_regex": "<span class=\"role-card__title\">([^<]+)<"},
+    {"name": "Nebula Systems", "url": "https://nebulasystems.tech/careers", "bundle": true, "title_regex": "{title:\"([^\"]+)\",(?:slug:\"[^\"]+\",)?description:\""},
+    {"name": "Lowental Hybrid", "url": "https://lowental-hybrid.com/job-list", "title_regex": "<a class=\"careers-title\"[^>]*>([^<]+)<"}
   ]
 }
