@@ -65,10 +65,11 @@ def comeet_jobs(html):
 
 
 def ats(url):
-    """('greenhouse'|'lever'|'ashby', slug) for a hosted job-board link, else ('html', None)."""
+    """('greenhouse'|'lever'|'ashby'|'workable', slug) for a hosted job-board link, else ('html', None)."""
     u = urllib.parse.urlparse(url)
     slug = u.path.strip("/").split("/")[0]
-    for host, kind in (("greenhouse.io", "greenhouse"), ("lever.co", "lever"), ("ashbyhq.com", "ashby")):
+    for host, kind in (("greenhouse.io", "greenhouse"), ("lever.co", "lever"), ("ashbyhq.com", "ashby"),
+                       ("apply.workable.com", "workable")):
         if u.netloc.endswith(host) and slug:
             return kind, slug
     return "html", None
@@ -87,6 +88,9 @@ def fetch_jobs(c):
     if kind == "ashby":
         data = json.loads(get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}"))
         return [(j["title"], j["jobUrl"]) for j in data["jobs"]]
+    if kind == "workable":
+        data = json.loads(get(f"https://apply.workable.com/api/v1/widget/accounts/{slug}"))
+        return [(j["title"], j["url"]) for j in data["jobs"]]
     if "json_url" in c:  # app page whose jobs come from a JSON list of {"title": ...} (Line5 on Base44)
         titles = {j["title"] for j in json.loads(get(c["json_url"]))}
         return [(t, f"{url}#{urllib.parse.quote(t)}") for t in sorted(titles)]
@@ -96,6 +100,8 @@ def fetch_jobs(c):
         return jobs
     if c.get("comeet") or "comeet.com/jobs/" in url:  # never fall back to every link (Percepto sent 46 site links, 2026-12-31)
         raise ValueError("Comeet job list not found on the page")
+    if c.get("bundle"):  # jobs hard-coded in the app's own script, whose file name changes on every deploy (Nebula on Base44)
+        html = get(urllib.parse.urljoin(url, re.search(r'src="(/assets/index-[^"]+\.js)"', html).group(1)))
     if "title_regex" in c:  # page whose jobs aren't links: regex group 1 = job title
         titles = {unescape(" ".join(t.split())) for t in re.findall(c["title_regex"], html)}
         return [(t, f"{url}#{urllib.parse.quote(t)}") for t in sorted(titles)]

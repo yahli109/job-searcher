@@ -28,6 +28,11 @@ for c in ({"url": "https://x/careers", "comeet": True}, {"url": "https://www.com
     assert False, c
 assert jobs.fetch_jobs({"url": "https://x/careers"}) == [("About", "https://x/about")]  # other pages still read links
 
+jobs.get = lambda url: calls.append(url) or '{"name": "Shifters", "jobs": [{"title": "AI Engineer", "url": "https://apply.workable.com/j/AB12"}]}'
+assert jobs.fetch_jobs({"url": "https://apply.workable.com/shifters-ai/"}) == [("AI Engineer", "https://apply.workable.com/j/AB12")]
+assert calls[-1] == "https://apply.workable.com/api/v1/widget/accounts/shifters-ai", calls
+jobs.get = {"https://x/careers": '<script src="/assets/index-Ab_1.js"></script>', "https://x/assets/index-Ab_1.js": '{title:"Chemist, R&D",slug:"c"}'}.get
+assert jobs.fetch_jobs({"url": "https://x/careers", "bundle": True, "title_regex": '{title:"([^"]+)"'}) == [("Chemist, R&D", "https://x/careers#Chemist%2C%20R%26D")]
 assert matches("Senior Backend Engineer", ["engineer"])
 assert not matches("Sales Lead", ["engineer"])
 assert matches("Sales Lead", [])
@@ -36,6 +41,7 @@ assert ats("https://boards.greenhouse.io/anthropic") == ("greenhouse", "anthropi
 assert ats("https://job-boards.greenhouse.io/anthropic/jobs/123") == ("greenhouse", "anthropic")
 assert ats("https://jobs.lever.co/palantir") == ("lever", "palantir")
 assert ats("https://jobs.ashbyhq.com/notion") == ("ashby", "notion")
+assert ats("https://apply.workable.com/shifters-ai/") == ("workable", "shifters-ai")
 assert ats("https://www.wix.com/jobs") == ("html", None)
 
 # failure streak: counted per day, reset on success, red at RED_AFTER_DAYS
